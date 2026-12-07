@@ -1,0 +1,55 @@
+# General
+base_url = "https://kraken300.github.io/test-zola/"
+title = "Bobo site"
+description = "A minimalist Zola theme that prioritizes clean CSS and avoids heavy JavaScript. Enjoy a seamless user experience with lightning-fast load times. Let your content take center stage in a clutter-free, elegant design that enhances readability. Responsive and efficient, anemone brings focus to your ideas."
+compile_sass = true
+# minify_html = true
+generate_feeds = true
+generate_sitemap = true
+# exclude_paginated_pages_in_sitemap = "all"
+default_language = "en"
+
+# Taxonomies
+taxonomies = [
+    {name = "tags", feed = true, paginate_by = 10},
+]
+
+[markdown]
+render_emoji = true
+external_links_target_blank = true
+smart_punctuation = true
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[slugify]
+paths = "on"
+taxonomies = "on"
+anchors = "on"
+
+[link_checker]
+internal_level = "warn"
+
+# Extra
+[extra]
+author = "Kraken"
+favicon = "favicon.ico"
+list_pages = false
+twitter_card = true
+display_author = true
+
+## Navigation
+# `path` is an internal Zola path (language-aware, with default-language fallback);
+# `url` is used verbatim for external links.
+# `key` is optional and looks up the label in [translations]; `name` is the fallback label.
+header_nav = [
+  { path = "@/_index.md", key = "nav_home", name = "Home" },
+  { path = "@/about.md", key = "nav_about", name = "About" },
+  { path = "@/journal.md", key = "nav_journal", name = "Journal" },
+  { path = "@/blog/_index.md", key = "nav_blog", name = "Blog" },
+  { url = "https://example.org", name = "Elsewhere" },
+]
+
+# Optional content license shown in the footer.
+ footer_content_license = "Creative Commons Attribution 4.0 International"
+ footer_content_license_link = "https://creativecommons.org/licenses/by/4.0/"
