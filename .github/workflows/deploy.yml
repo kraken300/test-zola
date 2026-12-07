@@ -1,0 +1,22 @@
+name: Build and deploy GH Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and deploy
+        uses: shalzz/zola-deploy-action@v0.23.6
+        env:
+          PAGES_BRANCH: gh-pages
+          # GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
