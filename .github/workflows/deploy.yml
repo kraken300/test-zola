@@ -1,22 +1,37 @@
-# name: Build and deploy GH Pages
+name: Test, Preview, and Deploy to Cloudflare Pages
 
-# on:
-#   push:
-#     branches:
-#       - main
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
-# jobs:
-#   build:
-#     runs-on: ubuntu-latest
-#     permissions:
-#       contents: write
-#     steps:
-#       - name: Checkout main
-#         uses: actions/checkout@v4
-#         with:
-#           submodules: true
-#       - name: Build and deploy
-#         uses: shalzz/zola-deploy-action@v0.23.6
-#         env:
-#           PAGES_BRANCH: gh-pages
-#           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Build and test Zola site
+        uses: shalzz/zola-deploy-action@v0.23.6
+        env:
+          BUILD_ONLY: true
+          CHECK_LINKS: true
+
+      # - name: Deploy to Cloudflare Pages
+      #   uses: cloudflare/wrangler-action@v4
+      #   with:
+      #     apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      #     accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      #     command: pages deploy public --project-name=YOUR_PROJECT_NAME
+      #     gitHubToken: ${{ secrets.GITHUB_TOKEN }}
